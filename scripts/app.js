@@ -9,15 +9,15 @@
   const THEME_KEY = "portfolio.theme.v1";
 
   const DEFAULT_GOALS = [
-    "Уча JavaScript",
-    "Уча Git и GitHub",
-    "Уча адаптивен дизайн с CSS",
+    "Learn JavaScript",
+    "Learn Git and GitHub",
+    "Learn adaptive design with CSS",
   ];
 
   const EMPTY_MESSAGES = {
-    all: "Все още нямаш учебни цели. Добави първата си цел по-горе.",
-    active: "Няма активни цели – браво или добави нова!",
-    completed: "Все още няма завършени цели.",
+    all: "You don't have any learning goals yet. Add your first goal above.",
+    active: "No active goals – well done, or add a new one!",
+    completed: "There are no completed goals yet.",
   };
 
   /* ======================================================================
@@ -42,6 +42,7 @@
   const confirmText = $("confirm-text");
   const confirmYes = $("confirm-yes");
   const confirmNo = $("confirm-no");
+  const clearCompleted = $("clear-completed");
 
   /* ======================================================================
      Storage helpers (localStorage can be blocked, so always guard it)
@@ -85,7 +86,7 @@
 
   let goals = [];
   let currentFilter = "all";
-  let goalToDelete = null;
+  let goalsToDelete = [];
 
   const loadGoals = () => {
     const raw = readStorage(GOALS_KEY);
@@ -133,6 +134,8 @@
     statPercent.textContent = `${percent}%`;
     progressFill.style.width = `${percent}%`;
     progress.setAttribute("aria-valuenow", percent);
+
+    clearCompleted.hidden = done === 0 || currentFilter === "active";
   };
 
   const createGoalItem = (goal) => {
@@ -153,9 +156,9 @@
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.className = "btn btn-danger";
-    deleteButton.textContent = "Изтрий";
-    deleteButton.setAttribute("aria-label", `Изтрий целта: ${goal.text}`);
-    deleteButton.addEventListener("click", () => askToDelete(goal));
+    deleteButton.textContent = "Delete";
+    deleteButton.setAttribute("aria-label", `Delete goal: ${goal.text}`);
+    deleteButton.addEventListener("click", () => askToDelete([goal]));
 
     item.append(checkbox, label, deleteButton);
     return item;
@@ -196,14 +199,14 @@
 
     if (!text) {
       showMessage(
-        "Моля, въведи цел – празно поле или само интервали не се приема."
+        "Please enter a valid goal – empty input or only spaces is not accepted."
       );
       return false;
     }
 
     const isDuplicate = goals.some((goal) => toKey(goal.text) === toKey(text));
     if (isDuplicate) {
-      showMessage("Тази цел вече съществува в списъка.");
+      showMessage("This goal already exists.");
       return false;
     }
 
@@ -229,20 +232,34 @@
     render();
   };
 
-  const askToDelete = (goal) => {
-    goalToDelete = goal;
-    confirmText.textContent = `Сигурен ли си, че искаш да изтриеш целта „${goal.text}“?`;
+  const askToDelete = (selectedGoals) => {
+    if (selectedGoals.length === 0) return;
+
+    goalsToDelete = selectedGoals;
+
+    confirmText.textContent = 
+      selectedGoals.length === 1 
+        ? `Are you sure you want to delete goal „${selectedGoals[0].text}“?`
+        : `Are you sure you want to delete ${selectedGoals.length} completed goals?`;
 
     if (typeof dialog.showModal === "function") {
       dialog.showModal();
     } else if (window.confirm(confirmText.textContent)) {
       confirmDelete();
+    } else {
+      goalsToDelete = [];
     }
   };
 
   const confirmDelete = () => {
-    if (goalToDelete) deleteGoal(goalToDelete.id);
-    goalToDelete = null;
+    if (goalsToDelete.length === 0) return;
+
+    const idsToDelete = new Set(goalsToDelete.map((goal) => goal.id));
+    goals = goals.filter((goal) => !idsToDelete.has(goal.id));
+    goalsToDelete = [];
+
+    saveGoals();
+    render();
   };
 
   /* ======================================================================
@@ -260,7 +277,7 @@
   const applyTheme = (theme) => {
     document.documentElement.dataset.theme = theme;
     themeToggle.textContent =
-      theme === "dark" ? "☀️ Светла тема" : "🌙 Тъмна тема";
+      theme === "dark" ? "☀️ Light theme" : "🌙 Dark theme";
   };
 
   const toggleTheme = () => {
@@ -283,9 +300,13 @@
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
       currentFilter = button.dataset.filter;
-      renderList();
+      render();
     });
   });
+
+  clearCompleted.addEventListener("click", () => {
+    askToDelete(goals.filter((goal) => goal.done))
+  })
 
   confirmYes.addEventListener("click", () => {
     dialog.close();
@@ -294,11 +315,11 @@
 
   confirmNo.addEventListener("click", () => {
     dialog.close();
-    goalToDelete = null;
+    goalsToDelete = [];
   });
 
   dialog.addEventListener("cancel", () => {
-    goalToDelete = null;
+    goalsToDelete = [];
   });
 
   themeToggle.addEventListener("click", toggleTheme);

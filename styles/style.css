@@ -252,7 +252,7 @@ input[type="text"] {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 16px 0 8px;
+  margin: 8px 0;
 }
 
 .filters .btn[aria-pressed="true"] {
@@ -261,8 +261,18 @@ input[type="text"] {
   border-color: var(--accent);
 }
 
+.clear-completed {
+  margin-left: auto;
+}
+
+.clear-completed .btn {
+  color: #e8ebf3;
+  background-color: var(--danger);
+  border-style: hidden;
+}
+
 .goal-list {
-  margin: 0;
+  margin: 8px 0;
   padding: 0;
   list-style: none;
 }
