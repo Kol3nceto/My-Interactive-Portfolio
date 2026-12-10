@@ -10,9 +10,12 @@
 
     <script src="scripts/theme-init.js"></script>
     <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/quiz.css" />
     <script src="scripts/layout.js" defer></script>
     <script src="scripts/storage.js" defer></script>
     <script src="scripts/theme.js" defer></script>
+    <script src="scripts/quiz-data.js" defer></script>
+    <script src="scripts/quiz.js" defer></script>
   </head>
 
   <body>
@@ -21,7 +24,42 @@
     <main class="container">
       <section class="card" aria-labelledby="page-title">
         <h2 id="page-title">Quiz</h2>
-        <p class="muted">Under construction: quizzes on the topics from your learning plan will appear here.</p>
+
+        <!-- Screen 1: choose a topic -->
+        <div id="quiz-start">
+          <p class="muted">Pick a topic and answer 5 questions.</p>
+          <div id="topic-buttons" class="topic-buttons"></div>
+        </div>
+
+        <!-- Screen 2: one question at a time -->
+        <div id="quiz-question" hidden>
+          <p id="quiz-progress" class="muted"></p>
+          <h3 id="question-text"></h3>
+          <div id="answers" class="answers"></div>
+          <p id="feedback" role="status"></p>
+          <button id="next-btn" class="btn btn-primary" type="button" hidden>
+            Next
+          </button>
+        </div>
+
+        <!-- Screen 3: result and review of wrong answers -->
+        <div id="quiz-result" hidden>
+          <h3 id="result-text"></h3>
+          <div id="review" hidden>
+            <h4>Review</h4>
+            <ul id="wrong-list" class="review"></ul>
+          </div>
+          <div class="result-actions">
+            <button id="again-btn" class="btn btn-primary" type="button">
+              Try again
+            </button>
+            <button id="menu-btn" class="btn" type="button">
+              Choose another topic
+            </button>
+          </div>
+        </div>
+
+        <p id="best-scores" class="muted"></p>
       </section>
     </main>
 

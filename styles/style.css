@@ -116,7 +116,6 @@ p {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 12px 24px;
   padding-top: 20px;
   padding-bottom: 8px;

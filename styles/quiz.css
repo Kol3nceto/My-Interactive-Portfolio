@@ -1,0 +1,58 @@
+/* Styles used only by quiz.html */
+
+.topic-buttons,
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.answers {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.answers .btn {
+  text-align: left;
+}
+
+.answers .btn:disabled {
+  cursor: default;
+}
+
+/* Marks don't rely on color alone: they also add ✓ / ✗ */
+.answers .btn.is-correct {
+  border-color: var(--ok);
+  box-shadow: inset 0 0 0 2px var(--ok);
+}
+
+.answers .btn.is-correct::after {
+  content: " ✓";
+}
+
+.answers .btn.is-wrong {
+  border-color: var(--danger);
+  box-shadow: inset 0 0 0 2px var(--danger);
+}
+
+.answers .btn.is-wrong::after {
+  content: " ✗";
+}
+
+#feedback {
+  min-height: 1.6em;
+  font-weight: 600;
+}
+
+.review {
+  padding-left: 20px;
+}
+
+.result-actions {
+  margin-top: 16px;
+}
+
+#best-scores {
+  margin: 16px 0 0;
+}
