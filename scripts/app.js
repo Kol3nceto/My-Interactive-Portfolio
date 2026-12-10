@@ -6,7 +6,6 @@
      ====================================================================== */
 
   const GOALS_KEY = "portfolio.goals.v1";
-  const THEME_KEY = "portfolio.theme.v1";
 
   const DEFAULT_GOALS = [
     "Learn JavaScript",
@@ -37,32 +36,11 @@
   const progress = $("progress");
   const progressFill = $("progress-fill");
   const filterButtons = document.querySelectorAll("[data-filter]");
-  const themeToggle = $("theme-toggle");
   const dialog = $("confirm-dialog");
   const confirmText = $("confirm-text");
   const confirmYes = $("confirm-yes");
   const confirmNo = $("confirm-no");
   const clearCompleted = $("clear-completed");
-
-  /* ======================================================================
-     Storage helpers (localStorage can be blocked, so always guard it)
-     ====================================================================== */
-
-  const readStorage = (key) => {
-    try {
-      return localStorage.getItem(key);
-    } catch {
-      return null;
-    }
-  };
-
-  const writeStorage = (key, value) => {
-    try {
-      localStorage.setItem(key, value);
-    } catch {
-      // Ignore: the app keeps working, it just won't persist.
-    }
-  };
 
   /* ======================================================================
      Text helpers
@@ -71,8 +49,8 @@
   /** Trim and collapse repeated whitespace: "  a   b " -> "a b". */
   const normalize = (text) => text.trim().replace(/\s+/g, " ");
 
-  /** Comparison key, so "Уча JavaScript" and " уча javascript " match. */
-  const toKey = (text) => normalize(text).toLocaleLowerCase("bg");
+  /** Comparison key, so "Learn JavaScript" and " learn javascript " match. */
+  const toKey = (text) => normalize(text).toLocaleLowerCase("en");
 
   const createId = () =>
     Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -89,7 +67,7 @@
   let goalsToDelete = [];
 
   const loadGoals = () => {
-    const raw = readStorage(GOALS_KEY);
+    const raw = Store.read(GOALS_KEY);
 
     // First visit: nothing saved yet, so start with the default goals.
     if (raw === null) return createDefaultGoals();
@@ -110,7 +88,7 @@
     }
   };
 
-  const saveGoals = () => writeStorage(GOALS_KEY, JSON.stringify(goals));
+  const saveGoals = () => Store.write(GOALS_KEY, JSON.stringify(goals));
 
   /* ======================================================================
      Rendering
@@ -263,30 +241,6 @@
   };
 
   /* ======================================================================
-     Theme
-     ====================================================================== */
-
-  const getTheme = () => {
-    const explicit = document.documentElement.dataset.theme;
-    if (explicit) return explicit;
-
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    return prefersDark ? "dark" : "light";
-  };
-
-  const applyTheme = (theme) => {
-    document.documentElement.dataset.theme = theme;
-    themeToggle.textContent =
-      theme === "dark" ? "☀️ Light theme" : "🌙 Dark theme";
-  };
-
-  const toggleTheme = () => {
-    const next = getTheme() === "dark" ? "light" : "dark";
-    applyTheme(next);
-    writeStorage(THEME_KEY, next);
-  };
-
-  /* ======================================================================
      Event listeners
      ====================================================================== */
 
@@ -322,13 +276,10 @@
     goalsToDelete = [];
   });
 
-  themeToggle.addEventListener("click", toggleTheme);
-
   /* ======================================================================
      Init
      ====================================================================== */
 
-  applyTheme(getTheme());
   goals = loadGoals();
   saveGoals();
   render();

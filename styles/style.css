@@ -52,6 +52,10 @@
    Base
    ========================================================================== */
 
+html {
+  scrollbar-gutter: stable;
+}
+
 *,
 *::before,
 *::after {
@@ -110,9 +114,10 @@ p {
 
 .site-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 12px 24px;
   padding-top: 20px;
   padding-bottom: 8px;
 }
@@ -331,4 +336,47 @@ dialog::backdrop {
   justify-content: flex-end;
   gap: 8px;
   margin-top: 16px;
+}
+
+/* ==========================================================================
+   Navigation (built by scripts/layout.js)
+   ========================================================================== */
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.nav a {
+  padding: 8px 12px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.nav a:hover {
+  background: var(--border);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--accent-text);
+  background: var(--accent);
+}
+
+.nav a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* On phones the menu moves to its own row under the title and theme button */
+@media (max-width: 560px) {
+  .nav {
+    order: 3;
+    width: 100%;
+  }
+}
+
+#theme-toggle {
+  margin-left: auto;
 }
