@@ -15,6 +15,7 @@
     <script src="scripts/storage.js" defer></script>
     <script src="scripts/theme.js" defer></script>
     <script src="scripts/quiz-data.js" defer></script>
+    <script src="scripts/trivia-api.js" defer></script>
     <script src="scripts/quiz.js" defer></script>
   </head>
 
@@ -29,6 +30,12 @@
         <div id="quiz-start">
           <p class="muted">Pick a topic and answer 5 questions.</p>
           <div id="topic-buttons" class="topic-buttons"></div>
+          <p id="quiz-status" class="status" role="status"></p>
+          <p class="muted source">
+            Online questions:
+            <a href="https://opentdb.com/">Open Trivia DB</a>
+            (CC BY-SA 4.0).
+          </p>
         </div>
 
         <!-- Screen 2: one question at a time -->

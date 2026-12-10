@@ -56,3 +56,13 @@
 #best-scores {
   margin: 16px 0 0;
 }
+
+.status {
+  min-height: 1.6em;
+  margin: 12px 0 0;
+}
+
+.source {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}

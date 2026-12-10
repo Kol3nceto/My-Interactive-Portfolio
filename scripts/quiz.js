@@ -1,15 +1,18 @@
 // Quiz page: choose a topic, answer questions one by one, see the result.
-// Needs storage.js (Store) and quiz-data.js (QUIZ_TOPICS) to load first.
+// Needs storage.js (Store), quiz-data.js (QUIZ_TOPICS) and trivia-api.js
+// (TriviaApi) to load first.
 (() => {
   "use strict";
 
   const RESULTS_KEY = "portfolio.quiz.v1";
   const QUESTIONS_PER_ROUND = 5;
+  const ONLINE_TOPIC = "Computers (online)";
 
   const $ = (id) => document.getElementById(id);
 
   const startBox = $("quiz-start");
   const topicButtons = $("topic-buttons");
+  const status = $("quiz-status");
   const questionBox = $("quiz-question");
   const resultBox = $("quiz-result");
   const progressText = $("quiz-progress");
@@ -75,7 +78,7 @@
 
   const renderBestScores = () => {
     const results = loadResults();
-    const lines = Object.keys(QUIZ_TOPICS)
+    const lines = [...new Set(results.map((r) => r.topic))]
       .map((name) => {
         const mine = results.filter((r) => r.topic === name);
         if (mine.length === 0) return null;
@@ -138,9 +141,11 @@
 
   /* ---------- Actions ---------- */
 
-  const startQuiz = (name) => {
+  const startQuiz = (name, loadedQuestions) => {
     topic = name;
-    questions = shuffle(QUIZ_TOPICS[name]).slice(0, QUESTIONS_PER_ROUND);
+    questions =
+      loadedQuestions ||
+      shuffle(QUIZ_TOPICS[name]).slice(0, QUESTIONS_PER_ROUND);
     index = 0;
     score = 0;
     wrongQuestions = [];
@@ -177,10 +182,43 @@
     else showResult();
   };
 
+  const setStatus = (text) => {
+    status.textContent = text;
+  };
+
+  const setTopicButtonsDisabled = (disabled) => {
+    [...topicButtons.children].forEach((b) => {
+      b.disabled = disabled;
+    });
+  };
+
+  /** Loads questions from the API, with a loading message and error handling. */
+  const startOnlineQuiz = async () => {
+    showScreen("start"); // the status message lives on the start screen
+    setStatus("Loading questions…");
+    setTopicButtonsDisabled(true);
+
+    try {
+      const loaded = await TriviaApi.fetchQuestions();
+      setStatus("");
+      startQuiz(ONLINE_TOPIC, loaded);
+    } catch (error) {
+      const reason =
+        error instanceof TriviaApi.TriviaError
+          ? error.message
+          : "Something went wrong.";
+      setStatus(`${reason} You can still play the built-in topics.`);
+    } finally {
+      setTopicButtonsDisabled(false);
+    }
+  };
+
   /* ---------- Events and init ---------- */
 
   nextButton.addEventListener("click", goNext);
-  againButton.addEventListener("click", () => startQuiz(topic));
+  againButton.addEventListener("click", () =>
+    topic === ONLINE_TOPIC ? startOnlineQuiz() : startQuiz(topic)
+  );
   menuButton.addEventListener("click", () => showScreen("start"));
 
   Object.keys(QUIZ_TOPICS).forEach((name) => {
@@ -191,6 +229,13 @@
     button.addEventListener("click", () => startQuiz(name));
     topicButtons.appendChild(button);
   });
+
+  const onlineButton = document.createElement("button");
+  onlineButton.type = "button";
+  onlineButton.className = "btn";
+  onlineButton.textContent = "Computers (online)";
+  onlineButton.addEventListener("click", startOnlineQuiz);
+  topicButtons.appendChild(onlineButton);
 
   renderBestScores();
   showScreen("start");
