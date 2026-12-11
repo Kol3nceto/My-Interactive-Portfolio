@@ -15,10 +15,12 @@
     <!-- Sets the saved theme before the page is painted (prevents a flash) -->
     <script src="scripts/theme-init.js"></script>
     <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/ai.css" />
     <script src="scripts/layout.js" defer></script>
     <script src="scripts/storage.js" defer></script>
     <script src="scripts/theme.js" defer></script>
     <script src="scripts/app.js" defer></script>
+    <script src="scripts/ai-suggest.js" defer></script>
   </head>
 
   <body>
@@ -138,6 +140,29 @@
         <p id="empty-message" class="empty muted" hidden></p>
 
         
+      </section>
+
+      <!-- 3. AI goal suggestions -->
+      <section class="card" aria-labelledby="ai-title">
+        <h2 id="ai-title">Goal suggestions</h2>
+        <p class="muted">
+          Type something you want to learn and get suggested goals with a first
+          step. Review them before adding.
+        </p>
+
+        <form id="ai-form" class="goal-form" novalidate>
+          <input
+            id="ai-topic"
+            type="text"
+            maxlength="80"
+            placeholder="e.g. web development"
+            aria-label="Topic you want to learn"
+            autocomplete="off"
+          />
+          <button class="btn btn-primary" type="submit">Suggest goals</button>
+        </form>
+        <p id="ai-status" class="muted" role="status"></p>
+        <ul id="ai-list" class="suggestions"></ul>
       </section>
     </main>
 

@@ -1,0 +1,35 @@
+/* Styles for the goal-suggestion section on index.html */
+
+#ai-status {
+  min-height: 1.6em;
+  margin: 8px 0 0;
+}
+
+.suggestions {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestions li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.suggestions li:last-child {
+  border-bottom: 0;
+}
+
+.suggestion-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.suggestion-step {
+  display: block;
+  font-size: 0.9rem;
+}

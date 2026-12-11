@@ -262,6 +262,13 @@
     askToDelete(goals.filter((goal) => goal.done))
   })
 
+  // ai-suggest.js asks us to add a suggested goal. It goes through addGoal(),
+  // so it gets the same checks as the form (no empty goals, no duplicates).
+  document.addEventListener("suggestion:add", (event) => {
+    const added = addGoal(event.detail.text);
+    event.detail.done(added);
+  });
+
   confirmYes.addEventListener("click", () => {
     dialog.close();
     confirmDelete();
