@@ -24,7 +24,7 @@
 | Git and GitHub | Explained the commands and helped with errors | Done by me; the result is visible in the repository history |
 | README and documents in `docs/` | Wrote and updated them; the check results come from the run, not from assumptions | Compared with the actual code and the results of the script |
 
-**What I can explain in my own words:** I have a general understanding of all of the code for the browser at this point in time. 
+**What I can explain in my own words:** I have a general understanding of all of the code for the website at this point in time. 
 
 ## Sources
 
