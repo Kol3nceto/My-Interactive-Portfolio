@@ -16,4 +16,13 @@ const Store = {
       // Ignore: the app keeps working, it just won't persist.
     }
   },
+
+  /** Reads and parses JSON. Returns null if missing, broken or unreadable. */
+  readJson(key) {
+    try {
+      return JSON.parse(this.read(key));
+    } catch {
+      return null;
+    }
+  },
 };

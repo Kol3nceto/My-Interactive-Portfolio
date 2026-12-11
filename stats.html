@@ -10,18 +10,72 @@
 
     <script src="scripts/theme-init.js"></script>
     <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/stats.css" />
     <script src="scripts/layout.js" defer></script>
     <script src="scripts/storage.js" defer></script>
     <script src="scripts/theme.js" defer></script>
+    <script src="scripts/stats.js" defer></script>
   </head>
 
   <body>
     <header class="site-header" id="site-header"></header>
 
     <main class="container">
-      <section class="card" aria-labelledby="page-title">
-        <h2 id="page-title">Stats</h2>
-        <p class="muted">Under construction: statistics about your goals and quiz results will appear here.</p>
+      <!-- Goals -->
+      <section class="card" aria-labelledby="goals-title">
+        <h2 id="goals-title">Your goals</h2>
+
+        <div id="goals-content">
+          <div class="stats">
+            <div>
+              <strong id="goal-total">0</strong>
+              <span class="muted">total goals</span>
+            </div>
+            <div>
+              <strong id="goal-done">0</strong>
+              <span class="muted">finished</span>
+            </div>
+            <div>
+              <strong id="goal-percent">0%</strong>
+              <span class="muted">completion</span>
+            </div>
+          </div>
+          <div class="progress" aria-hidden="true">
+            <span id="goal-fill"></span>
+          </div>
+        </div>
+        <p id="goals-empty" class="muted" hidden>
+          You have no learning goals yet.
+          <a href="index.html">Add some on the Plan page.</a>
+        </p>
+      </section>
+
+      <!-- Quiz results -->
+      <section class="card" aria-labelledby="quiz-title">
+        <h2 id="quiz-title">Quiz results</h2>
+
+        <div id="quiz-content" hidden>
+          <div class="table-wrap">
+            <table class="stats-table">
+              <thead>
+                <tr>
+                  <th scope="col">Topic</th>
+                  <th scope="col">Rounds</th>
+                  <th scope="col">Best</th>
+                  <th scope="col">Average</th>
+                </tr>
+              </thead>
+              <tbody id="topic-rows"></tbody>
+            </table>
+          </div>
+
+          <h3>Recent rounds</h3>
+          <div id="chart" class="chart" role="img"></div>
+          <p class="muted chart-note">Oldest on the left, newest on the right.</p>
+        </div>
+        <p id="quiz-empty" class="muted" hidden>
+          No quiz results yet. <a href="quiz.html">Play a round.</a>
+        </p>
       </section>
     </main>
 
