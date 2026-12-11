@@ -1,48 +1,81 @@
-# Моето интерактивно портфолио
+# My Interactive Portfolio
 
-Личен сайт с HTML, CSS и JavaScript: представяне и интерактивен учебен план със запазване на данните.
+A personal website built with HTML, CSS and JavaScript: an introduction, an interactive learning plan that saves its data, and a quiz with questions from an external API.
 
-## Как се стартира
+## How to run it
 
-1. Разархивирай `portfolio.zip`.
-2. Отвори `index.html` с двоен клик (Chrome, Edge, Firefox или Safari).
+1. Download the repository (`git clone` or “Download ZIP” on GitHub) and unzip it.
+2. Open `index.html` by double-clicking it (Chrome, Edge, Firefox or Safari).
 
-Не са нужни инсталация, интернет или сървър. Данните се пазят в `localStorage` на браузъра, затова целите се виждат само в същия браузър.
+No installation or server is needed. The data is kept in the browser's `localStorage`, so it is only visible in the same browser. An internet connection is only needed for the online topic of the Quiz page; everything else works without it.
 
-## Структура
+## Pages
+
+| Page | What it does |
+|---|---|
+| `index.html` (Plan) | Introduction and the interactive learning plan |
+| `quiz.html` (Quiz) | Questions on JavaScript, Git and CSS, plus an online topic “Computers (online)” from Open Trivia DB |
+| `stats.html` (Stats) | Work in progress: for now it is only a placeholder |
+
+## Structure
 
 ```
-portfolio/
-├── index.html          # страницата: представяне + учебен план
-├── css/
-│   └── style.css       # стилове, светла/тъмна тема, адаптивен изглед
-├── js/
-│   ├── theme-init.js   # прилага запазената тема преди изрисуването
-│   └── app.js          # цели, филтри, напредък, запазване, тема
+My-Interactive-Portfolio/
+├── index.html          # learning plan + introduction
+├── quiz.html           # Quiz page
+├── stats.html          # placeholder for statistics
+├── styles/
+│   ├── style.css       # shared styles, themes, menu, responsive layout
+│   └── quiz.css        # styles used only by the Quiz page
+├── scripts/
+│   ├── theme-init.js   # applies the saved theme before the page is painted
+│   ├── layout.js       # builds the shared header and menu on every page
+│   ├── storage.js      # shared localStorage helpers (Store.read / Store.write)
+│   ├── theme.js        # light/dark theme shared by all pages
+│   ├── app.js          # learning plan: goals, filters, progress, deleting
+│   ├── quiz-data.js    # the built-in questions
+│   ├── trivia-api.js   # requests to Open Trivia DB and error handling
+│   └── quiz.js         # logic of the Quiz page
 ├── docs/
-│   ├── TESTS.md        # описание на проверките с очакван и действителен резултат
-│   ├── REPORT.md       # кратък отчет
-│   └── SOURCES.md      # използвани източници и инструменти, употреба на ИИ
+│   ├── TESTS.md        # checks with expected and actual results
+│   ├── REPORT.md       # short report
+│   └── SOURCES.md      # sources, tools and use of AI
 └── README.md
-
 ```
 
-## Основни функции
+The scripts are not modules and are loaded with `defer` in a fixed order: `layout.js`, `storage.js`, `theme.js`, then the script of the page. `layout.js` creates the theme button, and `theme.js` and the other scripts rely on it and on `Store`.
 
-- **Учебен план:** добавяне, отмятане и връщане в активно състояние, изтриване след потвърждение.
-- **Филтри:** Всички / Активни / Завършени.
-- **Напредък:** общ брой, завършени и процент. Процентът се смята върху всички цели, независимо от филтъра, и е 0% при празен списък.
-- **Запазване:** целите, състоянието им и избраната тема се запазват след презареждане.
-- **Валидация:** не се приемат празни цели или цели само с интервали, нито дубликати (без значение от главни/малки букви и излишни интервали). Грешките се показват със съобщение.
-- **Сигурност:** въведеният текст се показва чрез `textContent`, затова не се изпълнява като HTML.
-- **Външен вид:** удобен за телефон и компютър; светла и тъмна тема. Без запазен избор следва системната.
+## Main features
 
-## Къде какво се променя
+- **Learning plan:** add goals, mark them as completed and return them to active, delete a goal after confirmation.
+- **Clear Completed:** deletes all completed goals at once after confirmation. The button is only visible when there are completed goals, and it is hidden with the “Active” filter.
+- **Filters:** All / Active / Finished.
+- **Progress:** total number, completed and percentage. The percentage is calculated over all goals, regardless of the filter, and is 0% for an empty list.
+- **Saving:** goals, their state, the chosen theme and the quiz results are kept after reloading.
+- **Validation:** empty goals, goals with only spaces and duplicates (ignoring upper/lower case and extra spaces) are not accepted. Errors are shown as a message.
+- **Quiz:** choose a topic, one question at a time with feedback (✓ / ✗), a result, a review of the wrong answers and best scores.
+- **External API:** the “Computers (online)” topic loads 5 questions from Open Trivia DB. A loading message is shown. Errors (no connection, rate limit, server error, bad reply, timeout) are shown as a clear message, and the built-in topics stay available. The API allows one request every 5 seconds per IP address, so the site keeps a pause between requests.
+- **Security:** typed text and text from the API are shown with `textContent`, so it is never run as HTML.
+- **Look and feel:** works on phone and computer; a shared menu; light and dark theme. Without a saved choice it follows the system theme.
 
-- Текстовете в „Представяне“: `index.html`
-- Начални учебни цели: константата `DEFAULT_GOALS` в `js/app.js` (зареждат се само при първо отваряне)
-- Цветове: променливите в началото на `css/style.css`
+## What to change where
 
-## Документация
+- The text in the introduction: `index.html`
+- Default learning goals: the `DEFAULT_GOALS` constant in `scripts/app.js` (loaded only on the first visit)
+- Built-in quiz questions: `scripts/quiz-data.js`
+- Category and number of questions from the API: the URL in `scripts/trivia-api.js`
+- The menu: the `PAGES` array in `scripts/layout.js`
+- Colors: the variables at the top of `styles/style.css`
 
-Проверките, отчетът и източниците са в папка `docs/`.
+## What is coming
+
+- A Stats page with statistics about the goals and the quiz results
+- A simple AI feature (for example, suggested learning goals)
+
+## Sources
+
+External API used: [Open Trivia DB](https://opentdb.com/), licensed CC BY-SA 4.0.
+
+## Documentation
+
+The checks, the report and the sources are in the `docs/` folder.
