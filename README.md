@@ -2,7 +2,7 @@
 
 A personal portfolio built with plain HTML, CSS and JavaScript (no frameworks). It combines an introduction with three working tools: an interactive learning plan with AI-suggested goals, a quiz that uses an external API, and a statistics page that summarises the user's progress.
 
-- **Live site:** https://YOUR-SITE.netlify.app
+- **Live site:** https://nikola-interactive-portfolio.netlify.app
 - **Source code:** https://github.com/Kol3nceto/My-Interactive-Portfolio
 
 ## Quick tour for reviewers
