@@ -14,7 +14,17 @@
 }
 
 .answers .btn {
+  padding: 12px 16px;
   text-align: left;
+}
+
+.topic-buttons .btn { 
+  flex: 1 1 140px;
+}
+
+#question-text {
+  margin-top: 4px;
+  font-size: 1.25rem;
 }
 
 .answers .btn:disabled {

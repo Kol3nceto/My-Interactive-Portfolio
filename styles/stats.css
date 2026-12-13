@@ -11,7 +11,7 @@
 
 .stats-table th,
 .stats-table td {
-  padding: 8px 10px;
+  padding: 12px 14px;
   text-align: left;
   border-bottom: 1px solid var(--border);
 }
@@ -19,6 +19,13 @@
 .stats-table th {
   color: var(--muted);
   font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stats-table tbody tr:hover {
+  background: var(--bg);
 }
 
 /* Bar chart made of plain elements (no library) */
@@ -44,8 +51,8 @@
 .bar {
   width: 100%;
   max-width: 40px;
-  background: var(--accent);
-  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, var(--accent), var(--accent-soft));
+  border-radius: 8px 8px 0 0;
 }
 
 .bar-label {
