@@ -1,0 +1,4 @@
+# Netlify serves the site from the project root and finds the function in netlify/functions.
+[build]
+  publish = "."
+  functions = "netlify/functions"
