@@ -13,6 +13,20 @@ const reply = (status, body) => ({
   body: JSON.stringify(body),
 });
 
+const WINDOW_MS = 60 * 1000;
+const MAX_REQUESTS = 10;
+const MAX_BODY_LENGTH = 5000;
+const recentRequests = new Map();
+
+const isRateLimited = (visitor) => {
+  const now = Date.now();
+  const recent = (recentRequests.get(visitor) || []).filter((time) => now - time < WINDOW_MS);
+  recent.push(now);
+  recentRequests.set(visitor, recent);
+  if (recentRequests.size > 1000) recentRequests.clear();
+  return recent.length > MAX_REQUESTS;
+};
+
 /** Keep only short plain text: the input comes from a browser, so never trust it. */
 const clean = (value, maxLength) =>
   typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, maxLength) : "";
@@ -45,6 +59,11 @@ exports.handler = async (event) => {
 
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) return reply(500, { error: "The AI is not configured." });
+
+  const headers = event.headers || {};
+  const visitor = headers["x-nf-client-connection-ip"] || headers["x-forwarded-for"] || "unknown";
+  if (isRateLimited(visitor)) return reply(429, { error: "Too many requests. Try again in a minute." });
+  if ((event.body || "").length > MAX_BODY_LENGTH) return reply(413, { error: "Request too large." });
 
   let input;
   try {
@@ -96,11 +115,10 @@ exports.handler = async (event) => {
     return reply(502, { error: "The AI could not be reached." });
   }
 
-  if (!response.ok) 
-    {
-      console.error("Groq error", response.status, await response.text());
-      return reply(502, { error: "The AI returned an error." });
-    };
+  if (!response.ok) {
+    console.error("Groq error", response.status, await response.text());
+    return reply(502, { error: "The AI returned an error." });
+  }
 
   let data;
   try {
