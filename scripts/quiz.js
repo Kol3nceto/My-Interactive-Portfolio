@@ -108,6 +108,7 @@
     answered = false;
 
     progressText.textContent = `${topic} – question ${index + 1} of ${questions.length}`;
+    $("quiz-bar-fill").style.width = `${((index + 1) / questions.length) * 100}%`;
     questionText.textContent = current.question;
     feedback.textContent = "";
     nextButton.hidden = true;

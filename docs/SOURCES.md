@@ -26,7 +26,7 @@
 | Git and GitHub | Explained the commands and helped with errors | Done by me; the result is visible in the repository history |
 | README and documents in `docs/` | Wrote and updated them; the check results come from the run, not from assumptions | Compared with the actual code and the results of the script |
 
-| Visual design (`styles/*.css`) | Proposed and wrote the design system: colour palette for light and dark themes, spacing scale, typography, cards, buttons, navigation and responsive rules | Looked at the pages in light and dark theme at desktop and phone widths; the 6 browser checks of the suggestions still pass |
+| Visual design (`styles/*.css`, `index.html`, `quiz.html`, `scripts/layout.js`) | Proposed and wrote the “study workbook” design: colours for light and dark themes, typography, the side rail and phone tab bar, the hero, the lettered quiz answers and the quiz progress bar; changed the HTML and the menu script to support it | Looked at the pages in light and dark theme at desktop and phone width; the 6 browser checks of the suggestions still pass. The fonts could not be loaded in the test environment (no internet), so the final typography has to be checked in a real browser |
 | Request limit and publishing steps (`suggest.js`, README) | Wrote the per-visitor limit and the Netlify publishing instructions | `tests/suggest.test.js` (limit and size checks); the deployed site has to be tried by me |
 | AI goal suggestions: `netlify/functions/suggest.js`, `ai-suggest.js`, `ai.css` | Wrote the server function (checking the input, the request to Groq, checking the answer) and the front end; helped me find why the first model name was refused and which model to use | `tests/suggest.test.js` (fake AI), `tests/ai_browser_checks.py` (T42–T47) and my own manual test with a real key: the suggestions appeared and could be added to the plan |
 
@@ -47,6 +47,10 @@ No specific web pages were cited when the site was created. The AI worked from i
 - License of the questions: CC BY-SA 4.0. The site shows the source and a link to it on the Quiz page.
 - The limit of one request every 5 seconds per IP address and the reply codes (0 – success, 1 – no results, 5 – too many requests) were checked by the AI through summaries of the documentation, not directly on opentdb.com: https://apis.io/rate-limits/open-trivia/open-trivia-rate-limits/ and https://raw.githubusercontent.com/api-evangelist/open-trivia/refs/heads/main/rate-limits/open-trivia-rate-limits.yml
 - The number of the “Science: Computers” category (18) should be checked at https://opentdb.com/api_category.php.
+
+### Design
+
+- Fonts: [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) and [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk) from Google Fonts (open font licence).
 
 ### AI: Groq
 

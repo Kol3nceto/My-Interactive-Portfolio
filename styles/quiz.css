@@ -4,31 +4,92 @@
 .result-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
+}
+
+/* topics are big tiles */
+.topic-buttons .btn {
+  flex: 1 1 150px;
+  min-height: 84px;
+  padding: 14px 18px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 750;
+  text-align: left;
+  background: var(--paper);
+}
+
+.topic-buttons .btn:hover {
+  background: var(--accent-soft);
+}
+
+.quiz-bar {
+  height: 10px;
+  margin: 6px 0 18px;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1.5px solid var(--edge);
+  border-radius: 6px;
+}
+
+.quiz-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+#question-text {
+  margin: 0 0 6px;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  line-height: 1.25;
 }
 
 .answers {
   display: grid;
-  gap: 8px;
-  margin: 12px 0;
+  gap: 10px;
+  margin: 16px 0;
+  counter-reset: option;
 }
 
+/* answers are lettered like a test sheet */
 .answers .btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   padding: 12px 16px;
   text-align: left;
+  border-color: var(--edge);
 }
 
-.topic-buttons .btn { 
-  flex: 1 1 140px;
+.answers .btn::before {
+  content: counter(option, upper-alpha);
+  counter-increment: option;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-family: var(--font-display);
+  font-weight: 750;
+  border: 1.5px solid var(--edge);
+  border-radius: 50%;
 }
 
-#question-text {
-  margin-top: 4px;
-  font-size: 1.25rem;
+.answers .btn:not(:disabled):hover {
+  background: var(--accent-soft);
 }
 
+/* after answering, keep the text readable; only the options not chosen fade */
 .answers .btn:disabled {
+  color: var(--ink);
   cursor: default;
+  opacity: 1;
+}
+
+.answers .btn:disabled:not(.is-correct):not(.is-wrong) {
+  opacity: 0.6;
 }
 
 /* Marks don't rely on color alone: they also add ✓ / ✗ */
@@ -38,7 +99,10 @@
 }
 
 .answers .btn.is-correct::after {
-  content: " ✓";
+  content: "✓";
+  margin-left: auto;
+  font-weight: 800;
+  color: var(--ok);
 }
 
 .answers .btn.is-wrong {
@@ -47,12 +111,20 @@
 }
 
 .answers .btn.is-wrong::after {
-  content: " ✗";
+  content: "✗";
+  margin-left: auto;
+  font-weight: 800;
+  color: var(--danger);
 }
 
 #feedback {
   min-height: 1.6em;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+#result-text {
+  margin-top: 0;
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem);
 }
 
 .review {
@@ -60,19 +132,20 @@
 }
 
 .result-actions {
-  margin-top: 16px;
+  margin-top: 20px;
+}
+
+#best-scores:empty {
+  display: none;
 }
 
 #best-scores {
-  margin: 16px 0 0;
-}
-
-.status {
-  min-height: 1.6em;
-  margin: 12px 0 0;
+  margin: 22px 0 0;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--line);
 }
 
 .source {
-  margin: 8px 0 0;
+  margin: 14px 0 0;
   font-size: 0.9rem;
 }

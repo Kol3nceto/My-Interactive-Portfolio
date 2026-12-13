@@ -428,7 +428,9 @@ The checks T42–T47 were run by the AI assistant with `python3 tests/ai_browser
 - **Actual result:** It worked. The first try failed with `model_not_found` (the model name was refused); after changing the model to `openai/gpt-oss-20b` the suggestions appeared. *(Reported by me after trying it; it was not recorded by a script.)*
 - **Status:** ✅ passed (manual)
 
-**Design check (13.12.2026):** after the visual redesign the pages were opened in a browser at desktop and phone width in light and dark theme and looked correct; the 6 checks T42–T47 were repeated and passed. The design was not re-checked in Firefox or Safari.
+**Design check (13.12.2026):** after the visual redesign (side rail, phone tab bar, new quiz markup) the three pages were opened in a headless browser at desktop and phone width in light and dark theme and looked correct; the 6 checks T42–T47 were repeated and passed. The web fonts could not be loaded there (no internet), so the typography, the design in Firefox and Safari and the quiz flow with the new progress bar were checked only by looking at screenshots, not by automated checks.
+
+**Still to check by hand:** the deployed site on Netlify with the key set in the Netlify settings, and the page with the key removed (the built-in suggestions must appear).
 
 ## Notes on how the testing went
 

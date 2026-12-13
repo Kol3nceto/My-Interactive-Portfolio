@@ -4,38 +4,39 @@
   overflow-x: auto;
 }
 
+/* a ledger: ruled rows, numbers aligned */
 .stats-table {
   width: 100%;
   border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
 }
 
 .stats-table th,
 .stats-table td {
-  padding: 12px 14px;
+  padding: 12px 14px 12px 0;
   text-align: left;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1.5px solid var(--line);
 }
 
 .stats-table th {
+  font-family: var(--font-display);
+  font-weight: 700;
   color: var(--muted);
-  font-weight: 600;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  border-bottom-color: var(--edge);
 }
 
-.stats-table tbody tr:hover {
-  background: var(--bg);
+.stats-table td:first-child {
+  font-weight: 650;
 }
 
 /* Bar chart made of plain elements (no library) */
 .chart {
   display: flex;
   align-items: flex-end;
-  gap: 6px;
-  height: 160px;
+  gap: 8px;
+  height: 200px;
   padding-top: 8px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1.5px solid var(--edge);
 }
 
 .bar-col {
@@ -50,18 +51,21 @@
 
 .bar {
   width: 100%;
-  max-width: 40px;
-  background: linear-gradient(180deg, var(--accent), var(--accent-soft));
-  border-radius: 8px 8px 0 0;
+  max-width: 44px;
+  background: var(--accent);
+  border: 1.5px solid var(--edge);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
 }
 
 .bar-label {
-  margin-bottom: 4px;
-  font-size: 0.8rem;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 650;
   white-space: nowrap;
 }
 
 .chart-note {
-  margin: 6px 0 0;
-  font-size: 0.85rem;
+  margin: 8px 0 0;
+  font-size: 0.9rem;
 }
